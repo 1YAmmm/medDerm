@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>medDerm — Dermatology Insights & Recommendations</title>
+  <meta name="description" content="medDerm: dermatologist-inspired magazine site for skin conditions, treatments, products, and supplements." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3c4.97 0 9 4.03 9 9 0 3.31-2.69 6-6 6H9a6 6 0 1 1 3-15z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <a class="brand-name" href="#home" aria-label="medDerm home">medDerm</a>
+        </div>
+        <div class="nav-links" role="navigation">
+          <a href="#conditions" class="nav-link">Conditions</a>
+          <a href="#treatments" class="nav-link">Treatments</a>
+          <a href="#products" class="nav-link">Products</a>
+          <a href="#supplements" class="nav-link">Supplements</a>
+          <a href="#results" class="nav-link">Results</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-wrap">
+          <div class="hero-card">
+            <h1 class="hero-title">Dermatologist‑inspired insights you can trust.</h1>
+            <p class="hero-sub">Search any skin concern (e.g., “acne”, “eczema”, “skin brightening”) to see curated recommendations across treatments, products, and supplements.</p>
+            <form class="search" id="searchForm" role="search" aria-label="Search skin topics">
+              <input id="searchInput" type="search" placeholder="Try: acne, eczema, hyperpigmentation…" aria-label="Search keywords" autocomplete="off" />
+              <button type="submit" aria-label="Search">Search</button>
+            </form>
+            <div class="chips" id="quickChips" aria-label="Quick topics">
+              <span class="chip" data-q="acne">Acne</span>
+              <span class="chip" data-q="eczema">Eczema</span>
+              <span class="chip" data-q="hyperpigmentation">Hyperpigmentation</span>
+              <span class="chip" data-q="rosacea">Rosacea</span>
+              <span class="chip" data-q="skin whitening|brightening">Skin Brightening</span>
+            </div>
+          </div>
+          <aside class="spotlight" aria-labelledby="spotlightTitle">
+            <h3 id="spotlightTitle">Featured Skin Health Tips</h3>
+            <div class="tip"><strong>Gentle first:</strong> Introduce one active at a time and patch test for 24–48 hours.</div>
+            <div class="tip"><strong>SPF daily:</strong> Broad‑spectrum sunscreen is essential for acne marks and pigmentation.</div>
+            <div class="tip"><strong>Consistency wins:</strong> Most treatments show visible effects after 6–12 weeks.</div>
+            <div class="tip"><strong>Ask a pro:</strong> Prescription actives (e.g., tretinoin, clindamycin) need medical guidance.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAGAZINE STYLE CARDS / CATEGORIES OVERVIEW -->
+    <section class="container" id="categories">
+      <h2 class="section-title">Explore by Category</h2>
+      <div class="mag-grid" role="list">
+        <article class="mag-card" role="listitem">
+          <span class="eyebrow">Conditions</span>
+          <h4>From acne to eczema</h4>
+          <p>Understand common dermatologic conditions and evidence‑based care pathways.</p>
+        </article>
+        <article class="mag-card" role="listitem">
+          <span class="eyebrow">Treatments</span>
+          <h4>Topicals, procedures, routines</h4>
+          <p>See what works, how to apply it, and when to seek supervision.</p>
+        </article>
+        <article class="mag-card" role="listitem">
+          <span class="eyebrow">Products</span>
+          <h4>Derm‑vetted picks</h4>
+          <p>Fragrance‑light, non‑comedogenic options across cleansers, moisturizers, actives.</p>
+        </article>
+        <article class="mag-card" role="listitem">
+          <span class="eyebrow">Supplements</span>
+          <h4>Support from within</h4>
+          <p>Explore zinc, omega‑3, probiotics, and what the science suggests.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="container" id="results" style="scroll-margin-top:80px">
+      <h2 class="section-title">Results</h2>
+      <p id="resultsNote" class="eyebrow" aria-live="polite">Search for a skin concern to see curated items.</p>
+      <div class="chips" id="typeFilters" aria-label="Filter by type">
+        <span class="chip active" data-type="all">All</span>
+        <span class="chip" data-type="condition" id="conditions">Conditions</span>
+        <span class="chip" data-type="treatment" id="treatments">Treatments</span>
+        <span class="chip" data-type="product" id="products">Products</span>
+        <span class="chip" data-type="supplement" id="supplements">Supplements</span>
+      </div>
+      <div class="results-grid" id="resultsGrid" role="list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+        <div>&copy; <span id="year"></span> medDerm. Educational content only; not a substitute for professional medical advice.</div>
+        <div>Designed with a modern, magazine‑style layout for clarity and trust.</div>
+      </div>
+    </div>
+  </footer>
+
+  <template id="resultCardTpl">
+    <article class="card" role="listitem">
+      <div class="card-header">
+        <div class="eyebrow js-eyebrow"></div>
+        <h3 class="card-title js-title"></h3>
+        <div class="badge-row js-badges"></div>
+      </div>
+      <div class="card-body">
+        <div class="row"><strong>Description & Usage</strong><div class="js-desc"></div></div>
+        <div class="row"><strong>Expected Effects</strong><div class="js-effects"></div></div>
+        <div class="meta js-tags"></div>
+      </div>
+      <div class="card-footer">
+        <button class="btn ghost js-save" aria-label="Save recommendation">Save</button>
+        <button class="btn js-cta" aria-label="Open details">Details</button>
+      </div>
+    </article>
+  </template>
+<script src="./script.js"></script>
+
+</body>
+</html>
